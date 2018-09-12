@@ -39,7 +39,7 @@ Set up a DigitalOcean droplet for hosting your instance of SimpleShifts (you can
 1. Skip the block storage option
 1. Click on the datacenter region option closest to where your physician practice operates.
 1. Under "Select additional options", you don’t need to pick any of these to get SimpleShifts up and running, but you might find "Monitoring" helpful. Read more about this options on DigitalOcean’s website.
-    1. Click on "New SSH Key". It’s technically possible to create your droplet first and add SSH keys later, but it’s much more difficult. For that reason you would be wise to get this out of the way now.
+1. Click on "New SSH Key". It’s technically possible to create your droplet first and add SSH keys later, but it’s much more difficult. For that reason you would be wise to get this out of the way now.
     1. You need to generate this SSH key on the same computer that you plan to manage the droplet from. The instructions here are for a Mac system; a different process is required to generate an SSH key on a Windows or Unix machine.
     1. Follow the instructions in this article to generate your SSH key
     1. Enter cd ~/.ssh (on Mac) to go to your SSH key directory
