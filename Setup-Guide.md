@@ -52,4 +52,70 @@ Set up a DigitalOcean droplet for hosting your instance of SimpleShifts (you can
     1. You’ll see a progress bar like this one as DO sets up your droplet
     1. Once it’s complete, it will look like this (IP and droplet name obscured since this is a live instance
     1. Hover over the IP address for your new droplet, and you can copy it to your clipboard with a click
-
+# Part IV: Configure Sudo User
+Switch back to Terminal. Now that we’ve created our droplet, we’ll want to create a new sudo user. First we’ll log into the droplet as the root user, but as soon as we have another user available we want to use that instead. In most cases it's not a good idea to use the root user (this is one of the exceptions). You can also see instructions from DO on how to create a superuser here : https://www.digitalocean.com/community/tutorials/how-to-create-a-sudo-user-on-ubuntu-quickstart
+1. Enter ssh, followed by a space and then "root", followed by the @ symbol, followed by the IP address for your droplet
+1. You’ll see a message "The authenticity of host 'your IP' can’t be established" followed by the ECDSA key fingerprint and "Are you sure you want to continue connecting (yes/no)?". This isn’t anything to worry about since it’s your first time logging in, so type "yes" and then enter. You’ll see a message "Warning: Permanently added 'your IP' (ECDSA) to the list of known hosts."
+1. You might then see "Authentication failed." This is ok, just try the ssh command with root again
+1. If you established a passphrase for your SSH Key, you’ll see a prompt requesting it now. Enter your passphrase.
+1. Decide on a username for the sudo user you’re going to create, then enter "adduser" a space and then your new username
+1. It’ll show "Enter new UNIX password". Enter a strong password for your new user.
+1. The system will then ask for further information about the user. You can enter this info if you want but it isnt necessary. Hit enter after each info request. Then it will ask "Is the information correct? [Y/n]
+1. Enter "Y"
+1. Add the user to the "sudo" group using the usermod command:  
+    1. usermod -aG sudo **username** 
+1. Now we need to copy over your public key to the directory for this new user, so you can SSH into your box with this user instead of root 
+1. Refer to here for instructions on setting up .ssh folder for new user: 
+     1. https://www.digitalocean.com/community/questions/secure-ubuntu-server-for-non-root-user-using-only-ssh-keys?answer=22286
+1. Enter cd /home/**username**/
+1. Enter  
+    1. mkdir .ssh
+1. Enter
+     1. cp /root/.ssh/authorized_keys /home/**username**/.ssh/ 
+1. Enter
+      1. chown **username**:**username** /home/**username**/.ssh
+1. Enter
+      1. chown **username**:username /home/**username**/.ssh/authorized_keys
+1. Enter 
+      1. chmod 700 /home/**username**/.ssh/ 
+1. Enter  
+    1. chmod 600 /home/**username**/.ssh/authorized_keys 
+1. Now enter exit to logout. Now you’ll login with your new user, instead of as root
+1. Enter  
+    1. ssh **username**@yourIP
+# Part V: Install Nginx
+Now we’re going to install nginx, a popular web server (you could also use something like Apache, but this guide assumes you are using nginx for your web server)
+1. https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-16-04
+1. Enter   
+    1. sudo apt-get update
+1. Enter  
+    1. sudo apt-get install nginx
+1. You might see this prompt:  1. After this operation, some number kB of additional disk space will be used. 1. Do you want to continue? [Y/n]
+1. Enter "Y" and hit enter
+1. You might have seen the output "WARN: / is group writable!" To keep this warning from recurring in the future, we’re going to change the permissions on the box a bit.
+1. Enter   
+    1. chmod 755 /  1. 
+1. This just ensures that only the root user has write permissions to the root folder ("/")
+1. Now that you’ve installed nginx it should have automatically started and be running. You can test this by entering:
+      1. systemctl status nginx  1. 
+1. As long as "Active: active (running)" is visible in the output message, you’re in good shape.
+You can also test that nginx is running by navigating to your IP address in a browser. You should see a page that says "Welcome to nginx!"
+# Part VI: Connect Domain Name
+We’re going to want to connect an actual domain name though to this IP. Although you don’t have to manage your DNS with Digital Ocean to use SimpleShifts, you might prefer to do so for convenience. If so, use the following steps:
+1. Go to the control panel for your domain name provider, and point the nameservers for your domain to the following: 
+    * ns1.digitalocean.com
+    * ns2.digitalocean.com
+    * ns3.digitalocean.com 
+1. Now log into the Digital Ocean web-based control panel (not ssh)
+1. Click on "Networking" in the top menu
+1. You should see the message "Looks like there are no domains here."
+1. Enter your domain in the Enter domain field and click Add Domain
+1. Under Hostname, enter @
+1. Put focus on the Will Direct To field, and select the Droplet that you created in previous steps
+1. Now we need to enter a value for TTL, which stands for Time To Live. This is how long content you serve for your site is cached by your site visitors. For now we want a very low TTL, since we’ll be developing and want to see our changes live very quickly. I’d suggest 60 for one minute. Once your instance of SimpleShifts is up and running, you might want a longer cache time, say 3600. 
+1. Click Create Record
+1. Next we’re going to create a CNAME record, which is an alias. We’re putting this in so "www." plus your hostname also directs to your new site. Under Create new record, click CNAME
+1. Enter "www." under Hostname
+1. Enter "@" under Is an alias of
+1. Enter "60" under TTL. After you finish setup you might want to increase this to 3600 or higher.
+1. Click Create Record
