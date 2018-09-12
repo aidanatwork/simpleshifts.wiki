@@ -10,10 +10,10 @@ This page walks you through each step to set up a typical installation of Simple
 1. Copy the connection URI that shows under "To connect using a driver via the standard MongoDB URI". When you enter this into your SimpleShifts configuration later, you only need the part after the "@" symbol
 1. Click "Add Collection"
 1. For collection name, enter "contentDB". You’ll be creating the following collections:
-* contentDB
-* empDB
-* shiftDB
-* userDB
+    * contentDB
+    * empDB
+    * shiftDB
+    * userDB
 1. Click "Users"
 1. Click "Add database user"
 1. Enter a database username and password for the new user. This login is for your instance of the application to use, not for a member of your organization. Save this info to enter into your application later.
