@@ -109,4 +109,3 @@ Next we’re going to connect a domain name to this IP. Although you don’t hav
 1. Enter `60` under TTL. After you finish setup you might want to increase this to 3600 or higher.
 1. Click **Create Record**
 
-That's it! You should now be able to view and begin using your instance of SimpleShifts on your chosen domain.
