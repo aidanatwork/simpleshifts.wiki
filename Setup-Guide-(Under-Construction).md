@@ -3,7 +3,7 @@ This page walks you through each step to set up a typical installation of Simple
 # Part I: Set Up the Database
 1. Create an mLab account for your mongoDB database
 1. Go to your email to verify
-1. Click on the Create New button for MongoDB deployments
+1. Click the **Create New** button for MongoDB deployments
 1. Select AWS for Cloud Provider (you can select another provider, but the documentation assumes AWS)
 1. For plan type choose Sandbox. We recommend creating both a free Sandbox plan to serve as a development DB and a paid plan to serve as your Production DB. The "Shared" paid plan should be sufficient for most small practices.
 1. Click on the DB you just created in the "Deployments" column
