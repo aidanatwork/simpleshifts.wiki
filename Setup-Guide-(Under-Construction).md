@@ -1,6 +1,6 @@
 This page walks you through each step to set up a typical installation of SimpleShifts at your organization. Keep in mind that you might need to follow a slightly different process if your system architecture is different.
 
-# Part I: Set up DB
+# Part I: Set Up the Database
 1. Create an mLab account for your mongoDB database
 1. Go to your email to verify
 1. Click on the Create New button for MongoDB deployments
