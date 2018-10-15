@@ -62,11 +62,9 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
 1. Enter a strong password for your new user.
 1. The system will then ask for further information about the user. You can enter this info if you want, but it isn't necessary. Hit enter after each info request. Then it will ask "Is the information correct? [Y/n]
 1. Enter `Y`
-1. Add the user to the "sudo" group using the usermod command:  
-    1. `usermod -aG sudo **username**` 
+1. Add the user to the "sudo" group using the usermod command:   `usermod -aG sudo **username**` 
 1. Now we need to copy over your public key to the directory for this new user, so you can SSH into your box with this user instead of root 
-1. Refer to these instructions to set up an .ssh folder for your new user: 
-     1. https://www.digitalocean.com/community/questions/secure-ubuntu-server-for-non-root-user-using-only-ssh-keys?answer=22286
+1. Refer to these instructions to set up an .ssh folder for your new user: https://www.digitalocean.com/community/questions/secure-ubuntu-server-for-non-root-user-using-only-ssh-keys?answer=22286
 1. Enter `cd /home/**username**/`
 1. Enter  `mkdir .ssh`
 1. Enter `cp /root/.ssh/authorized_keys /home/**username**/.ssh/ `
@@ -117,19 +115,23 @@ Now we’re going to set up Let’s Encrypt, so we can serve your instance of Si
 1. 1. Update the package by entering `  sudo apt-get update `
 1. 1. Install Certbot’s Nginx package by entering `  sudo apt-get install python-certbot-nginx `
 1. 1. You might get a prompt letting you know how much additional disk space will be used, and asking if you want to continue. If so, enter `Y`
-1. Now we’ll update the Nginx default config file. Enter   `sudo vi /etc/nginx/sites-available/default  `
-Or substitute vi with nano or your preferred text editor
-In the "server {" block, go to the line that starts with "server_name _"
-Replace the "_" after "server_name " with your domain name and www alias. It should read:  server_name yourdomain.com www.yourdomain.com  
-Save the file and quit your editor
-Check that you didn’t make any typos by entering:  sudo nginx -t 
-Reload Nginx to load the new config. Enter:  sudo systemctl reload nginx  
-We want to make sure the firewall on your server will permit HTTPS traffic. To do this, enter:  sudo ufw allow 'Nginx Full' 
-Now we want to obtain SSL certificates using Certbot for your server. Enter the following:  sudo cerbot --nginx -d yourdomain.com -d www.yourdomain.com  
-Enter an email address to get notices about certificate renewal, then press Enter
-To agree to the terms of service, Enter "A"
-You might be asked if you want to share your email address with the Electronic Frontier Foundation. Enter "Y" or "N", either way you can proceed with your installation.
-You’ll be asked whether you want HTTP traffic to redirect to HTTPS. I prefer accepting this option, so if users of your SimpleShifts instance forget to add "https://"  to the URL, they can still access your site. But enter "1" or "2" for whichever option you prefer.
-Certbot should configure your new certificate to auto-renew every 90 days, but to check that auto-renewal is correctly configured enter:  sudo certbot renew --dry-run  If you don’t see any errors you are in good shape.
+Part VIII: Configure Nginx
+Now we’ll update the Nginx default config file. 
+1. Enter   `sudo vi /etc/nginx/sites-available/default  `
+(Or substitute vi with nano or your preferred text editor)
+1. In the `server {` block, go to the line that starts with `server_name _`
+1. Replace the `_` after `server_name` with your domain name and www alias. It should read:   `server_name **yourdomain.com** www.**yourdomain.com  **`
+1. Save the file and quit your editor
+1. Check that you didn’t make any typos by entering:   `sudo nginx -t `
+1. Reload Nginx to load the new config. Enter:   `sudo systemctl reload nginx  `
+1. We also want to make sure the firewall on your server will permit HTTPS traffic. To do this, enter:   `sudo ufw allow 'Nginx Full' `
+Part IX: Get SSL Certificates
+Now we want to obtain SSL certificates using Certbot for your server. 
+1. Enter the following:   `sudo cerbot --nginx -d **yourdomain.com** -d www.**yourdomain.com**`
+1. Enter an email address to get notices about certificate renewal, then press Enter
+1. To agree to the terms of service, Enter `A`
+1. You might be asked if you want to share your email address with the Electronic Frontier Foundation. Enter `Y` or `N`, either way you can proceed with your installation.
+1. You’ll be asked whether you want HTTP traffic to redirect to HTTPS. I prefer accepting this option, so if users of your SimpleShifts instance forget to add "https://"  to the URL, they can still access your site. But enter `1` or `2` for whichever option you prefer.
+1. Certbot should configure your new certificate to auto-renew every 90 days, but to check that auto-renewal is correctly configured enter: `  sudo certbot renew --dry-run`   If you don’t see any errors you are in good shape.
 
 
