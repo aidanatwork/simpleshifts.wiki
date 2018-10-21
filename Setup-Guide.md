@@ -62,7 +62,9 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
 1. Enter a strong password for your new user.
 1. The system will then ask for further information about the user. You can enter this info if you want, but it isn't necessary. Hit enter after each info request. Then it will ask "Is the information correct? [Y/n]
 1. Enter `Y`
-1. Add the user to the "sudo" group using the usermod command:   `usermod -aG sudo **username**` 
+1. Add the user to the "sudo" group using the usermod command:   
+    ```nginx
+    usermod -aG sudo **username**` 
 1. Now we need to copy over your public key to the directory for this new user, so you can SSH into your box with this user instead of root 
 1. Refer to [these instructions](https://www.digitalocean.com/community/questions/secure-ubuntu-server-for-non-root-user-using-only-ssh-keys?answer=22286) to set up an .ssh folder for your new user 
 1. Enter `cd /home/**username**/`
