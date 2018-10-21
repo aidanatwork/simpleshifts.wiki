@@ -107,7 +107,7 @@ Next we’re going to connect a domain name to this IP. Although you don’t hav
 1. Enter `60` under TTL. After you finish setup you might want to increase this to 3600 or higher.
 1. Click **Create Record**
 # Part VII: Configure Encryption for HTTPS
-Now we’re going to set up Let’s Encrypt, so we can serve your instance of SimpleShifts using https (see https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04).
+Now we’re going to set up Let’s Encrypt, so we can serve your instance of SimpleShifts using https.
 1. Open Terminal, and enter `ssh `, then the username you created earlier for your droplet, then `@`, and then your droplet’s IP
 1. Once you've logged in, begin by installing Certbot on your server:
 1. 1. Enter   `sudo add-apt-repository ppa:certbot/certbot `
