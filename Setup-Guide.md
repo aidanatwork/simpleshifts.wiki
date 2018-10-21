@@ -83,33 +83,21 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
     ```shell_session
     chown username:username /home/username/.ssh/authorized_keys
 1. Enter the following, replacing "username" with your username:     
-    ```shell_session
-    chmod 700 /home/**username**/.ssh/ 
-1. Enter   the following, replacing "username" with your username:
-    ```shell_session
-    chmod 600 /home/**username**/.ssh/authorized_keys 
+```shell_session
+chmod 700 /home/**username**/.ssh/ `
+1. Enter   `chmod 600 /home/**username**/.ssh/authorized_keys `
 1. Enter `exit` to logout. Now you’ll login with your new user, instead of as root.
-1. Enter   the following, replacing "username" with your username:
-    ```shell_session
-    ssh username@yourIP
+1. Enter   `ssh **username**@yourIP`
 # Part V: Install Nginx
 Now we’re going to install nginx, a popular web server (you could also use another web server like Apache, but this guide assumes you are using nginx for your web server)
-1. Enter:     
-    ```shell_session
-    sudo apt-get update
-1. Enter   
-    ```shell_session
-    sudo apt-get install nginx
+1. Enter  `sudo apt-get update`
+1. Enter   `sudo apt-get install nginx`
 1. You might see this prompt:   "After this operation, some number kB of additional disk space will be used.  Do you want to continue? [Y/n]"
-1. Enter `Y`
+1. Enter `Y` and hit enter
 1. You might have seen the output "WARN: / is group writable!" To keep this warning from recurring in the future, we’re going to change the permissions on the box a bit.
-1. Enter: 
-    ```shell_session
-      chmod 755 /  1
+1. Enter   `chmod 755 /  1.` [Aidan note to self, check if period should be removed]
 1. This just ensures that only the root user has write permissions to the root folder ("/")
-1. Now that you’ve installed nginx it should have automatically started and be running. You can test this by entering: 
-    ```shell_session
-    systemctl status nginx  1
+1. Now that you’ve installed nginx it should have automatically started and be running. You can test this by entering: `systemctl status nginx  1`. [Aidan note to self, check if period should be removed]
 1. As long as "Active: active (running)" is visible in the output message, you’re in good shape.
 You can also test that nginx is running by navigating to your IP address in a browser. You should see a page that says "Welcome to nginx!"
 # Part VI: Connect Domain Name
@@ -136,29 +124,23 @@ Now we’re going to set up Let’s Encrypt, so we can serve your instance of Si
 1. Open Terminal, and enter `ssh `, then the username you created earlier for your droplet, then `@`, and then your droplet’s IP
 1. Once you've logged in, begin by installing Certbot on your server:
 1. 1. Enter   `sudo add-apt-repository ppa:certbot/certbot `
-1. 1. Hit **Enter** to continue
+1. 1. Hit Enter to continue
 1. 1. Update the package by entering `  sudo apt-get update `
 1. 1. Install Certbot’s Nginx package by entering `  sudo apt-get install python-certbot-nginx `
 1. 1. You might get a prompt letting you know how much additional disk space will be used, and asking if you want to continue. If so, enter `Y`
 # Part VIII: Configure Nginx
 Now we’ll update the Nginx default config file. 
-1. Enter:   
-    ```shell_session
-    sudo vi /etc/nginx/sites-available/default  
+1. Enter   `sudo vi /etc/nginx/sites-available/default  `
 (Or substitute vi with nano or your preferred text editor)
 1. In the `server {` block, go to the line that starts with `server_name _`
-1. Replace the `_` after `server_name` with your domain name and www alias. It should read (substituting yourdomain.com with your actual domain name):   
-    ```nginx
-    server_name yourdomain.com www.yourdomain.com  `
+1. Replace the `_` after `server_name` with your domain name and www alias. It should read:   `server_name yourdomain.com www.yourdomain.com  `
 1. Save the file and quit your editor
 1. Check that you didn’t make any typos by entering:   `sudo nginx -t `
 1. Reload Nginx to load the new config. Enter:   `sudo systemctl reload nginx  `
 1. We also want to make sure the firewall on your server will permit HTTPS traffic. To do this, enter:   `sudo ufw allow 'Nginx Full' `  
 # Part IX: Get SSL Certificates
 Now we want to obtain SSL certificates using Certbot for your server. 
-1. Enter the following (substituting yourdomain.com with your actual domain name):   
-    ```shell_session
-    sudo cerbot --nginx -d yourdomain.com -d www.yourdomain.com
+1. Enter the following:   `sudo cerbot --nginx -d **yourdomain.com** -d www.**yourdomain.com**`
 1. Enter an email address to get notices about certificate renewal, then press Enter
 1. To agree to the terms of service, Enter `A`
 1. You might be asked if you want to share your email address with the Electronic Frontier Foundation. Enter `Y` or `N`, either way you can proceed with your installation.
@@ -167,9 +149,7 @@ Now we want to obtain SSL certificates using Certbot for your server.
 # Part X: Pull Code from Github
 Now we need to download the SimpleShifts code from Github to your server. 
 1. Enter `git clone https://github.com/aidanatwork/simpleshifts `
-1. Make the non-root user you are currently using the owner of the new folder for SimpleShifts you’ve just created, by entering the following (substituting your username for "yourusername"): 
-    ```shell_session
-      sudo chown -R yourusername:yourusername /home/yourusername/simpleshifts
+1. Make the non-root user you are currently using the owner of the new folder for SimpleShifts you’ve just created, by entering `  sudo chown -R **yourusername**:**yourusername** /home/**yourusername**/simpleshifts`.
 1. Now you need to install all the node dependencies for SimpleShifts. Enter `npm install`.
 # Part XI: Configure SimpleShifts Instance
 We’re almost ready to run the app on your server, but first we have to configure the "instance.js" file on your machine. This file contains all the info for logging into your SendGrid account as well as your mLab database.
@@ -182,7 +162,7 @@ We’re almost ready to run the app on your server, but first we have to configu
 1. Now we need to enter some info related to the secure certificate you created earlier with Certbot. Save and close instance.js, or open another Terminal window and ssh into your server again from that window.
 1. Enter: `sudo cd /etc/letsencrypt/live ` (You might have to give your current user permissions to this folder. If you are getting permission errors, use the same command from step 22, but use the path `etc/letsencrypt/live` instead of the original path in that command.)
 1. Now let’s go back to your instance.js file on your server for SimpleShifts. Open it with your preferred editor.
-Under **options**, for **key** enter (substituting your domain for yourdomain.com) `/etc/letsencrypt/live/yourdomain.com/privkey.pem`, and for **cert** enter (substituting your domain for yourdomain.com) `/etc/letsencrypt/live/yourdomain.com/cert.pem`.
+Under **options**, for **key** enter `/etc/letsencrypt/live/**yourdomain.com**/privkey.pem`, and for **cert** enter `/etc/letsencrypt/live/yourdomain.com/cert.pem`.
 1. Enter your secret key for running the HTTPS server for **secret**. This can be any string that you aren’t using elsewhere as a username or password. For **title**, enter the name of your practice as you want it to appear in the main header at the top of each page on your SimpleShifts site.
 1. Save and quit your editor
 # Part XII: Run and Setup PM2
@@ -207,7 +187,8 @@ Your app should be ready to run now. To test this out, open another Terminal win
 1. Now restart Nginx: `  sudo systemctl restart nginx `
 1. Test out your configuration by accessing your app via its domain in a browser. You should see the SimpleShifts calendar view appear.
 # Part XIII: Prep Site for Users
-Now your SimpleShifts instance is up and running! You’ll just want to create at least one app user, so either you or someone on your team can start entering in physicians and shifts. In the URL location bar, enter: https://**yourdomain.com**/signup 
+Now your SimpleShifts instance is up and running! You’ll just want to create at least one app user, so either you or someone on your team can start entering in physicians and shifts. 
+1. In the URL location bar, enter: https://**yourdomain.com**/signup 
 1. Enter a username and password to create a new user. After doing so you’ll be logged in with that user right away, and get a success message from the system.
 Now your installation is complete, and you can start adding in employees and shifts to the system!
 
