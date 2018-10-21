@@ -159,7 +159,7 @@ Your app should be ready to run now. To test this out, open another Terminal win
 1. Enter   `sudo pm2 startup systemd` 
 1. We're going to edit your Nginx configuration to set up a reverse proxy server, so external requests to your server can bring up your app, instead of just local requests. Enter `sudo vi /etc/nginx/sites-available/default `.
 1. Go to the block starting with "location /" within the file, and replace the contents of the block so it looks like the following:    
-```
+```nginx
 location / {   
      proxy_pass https://localhost:8443;   
      proxy_http_version 1.1;   
