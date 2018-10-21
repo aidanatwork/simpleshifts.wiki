@@ -152,7 +152,7 @@ We’re almost ready to run the app on your server, but first we have to configu
 Under **options**, for **key** enter `/etc/letsencrypt/live/**yourdomain.com**/privkey.pem`, and for **cert** enter `/etc/letsencrypt/live/yourdomain.com/cert.pem`.
 1. Enter your secret key for running the HTTPS server for **secret**. This can be any string that you aren’t using elsewhere as a username or password. For **title**, enter the name of your practice as you want it to appear in the main header at the top of each page on your SimpleShifts site.
 1. Save and quit your editor
-XII: Run and Setup PM2
+Part XII: Run and Setup PM2
 Your app should be ready to run now. To test this out, open another Terminal window and ssh into your Digital Ocean box from it. Then go to the top directory of your SimpleShifts site and enter:  `curl https://localhost:8443`.  If all is well you should get the HTML code of the index page of SimpleShifts output in the terminal. Your app is now successfully running, but we still have some work to do. We need to set up an application, called PM2, on your server that will keep SimpleShifts running continuously, even when you’re not logged into the server.
 1. To install PM2 globally, enter   `sudo npm install -g pm2 `
 1. Now let’s start up SimpleShifts using PM2. Enter `sudo pm2 start server.js --name simpleshifts  `. This adds your SimpleShifts app to PM2’s managed processes. We still need to take some additional action though to ensure that the app gets restarted by PM2 when the server boots or reboots.
@@ -174,6 +174,10 @@ Your app should be ready to run now. To test this out, open another Terminal win
 1. To test for typos in the configuration you’ve added, enter `  sudo nginx -t `
 1. Now restart Nginx: `  sudo systemctl restart nginx `
 1. Test out your configuration by accessing your app via its domain in a browser. You should see the SimpleShifts calendar view appear.
+Part XIII: Prep Site for Users
+Now your SimpleShifts instance is up and running! You’ll just want to create at least one app user, so either you or someone on your team can start entering in physicians and shifts. In the URL location bar, enter `https://yourdomain.com/signup `
+1. Enter a username and password to create a new user. After doing so you’ll be logged in with that user right away, and get a success message from the system.
+Now your installation is complete, and you can start adding in employees and shifts to the system!
 
 
 
