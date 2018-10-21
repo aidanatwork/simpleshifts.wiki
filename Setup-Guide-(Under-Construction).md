@@ -158,7 +158,7 @@ Your app should be ready to run now. To test this out, open another Terminal win
 1. Now let’s start up SimpleShifts using PM2. Enter `sudo pm2 start server.js --name simpleshifts  `. This adds your SimpleShifts app to PM2’s managed processes. We still need to take some additional action though to ensure that the app gets restarted by PM2 when the server boots or reboots.
 1. Enter   `sudo pm2 startup systemd` 
 1. We're going to edit your Nginx configuration to set up a reverse proxy server, so external requests to your server can bring up your app, instead of just local requests. Enter `sudo vi /etc/nginx/sites-available/default `.
-1. Go to the block starting with "location /" within the file, and replace the contents of the block so it looks like the following:  
+1. Go to the block starting with "location /" within the file, and replace the contents of the block so it looks like the following:    
 `location / { 	`  
      `proxy_pass https://localhost:8443; `  
      `proxy_http_version 1.1; `  
