@@ -167,9 +167,7 @@ location / { 
   proxy_set_header Connection 'upgrade';   
   proxy_set_header Host $host;   
   proxy_cache_bypass $http_upgrade;   
-}
-``` 
-
+}``` 
 1. To test for typos in the configuration you’ve added, enter `  sudo nginx -t `
 1. Now restart Nginx: `  sudo systemctl restart nginx `
 1. Test out your configuration by accessing your app via its domain in a browser. You should see the SimpleShifts calendar view appear.
