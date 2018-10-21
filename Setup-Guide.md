@@ -76,7 +76,6 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
 1. Enter   `ssh **username**@yourIP`
 # Part V: Install Nginx
 Now we’re going to install nginx, a popular web server (you could also use another web server like Apache, but this guide assumes you are using nginx for your web server)
-1. https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-16-04
 1. Enter  `sudo apt-get update`
 1. Enter   `sudo apt-get install nginx`
 1. You might see this prompt:   "After this operation, some number kB of additional disk space will be used.  Do you want to continue? [Y/n]"
