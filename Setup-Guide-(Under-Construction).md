@@ -1,5 +1,5 @@
 This page walks you through each step to set up a typical installation of SimpleShifts at your organization. Keep in mind that you might need to follow a slightly different process if your system architecture is different.
-
+ 
 # Part I: Set Up the Database
 1. Create an mLab account for your mongoDB database
 1. Go to your email to verify
@@ -168,7 +168,7 @@ location / { 
      proxy_set_header Host $host;   
      proxy_cache_bypass $http_upgrade;   
 }
-```     
+``` 
 1. To test for typos in the configuration you’ve added, enter `  sudo nginx -t `
 1. Now restart Nginx: `  sudo systemctl restart nginx `
 1. Test out your configuration by accessing your app via its domain in a browser. You should see the SimpleShifts calendar view appear.
