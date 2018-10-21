@@ -62,25 +62,29 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
 1. Enter a strong password for your new user.
 1. The system will then ask for further information about the user. You can enter this info if you want, but it isn't necessary. Hit enter after each info request. Then it will ask "Is the information correct? [Y/n]
 1. Enter `Y`
-1. Add the user to the "sudo" group using the usermod command:   
-    ```nginx
-    usermod -aG sudo username` 
+1. Add the user to the "sudo" group using the usermod command, replacing "username" with your desired username:   
+    ```shell_session
+    usermod -aG sudo username
 1. Now we need to copy over your public key to the directory for this new user, so you can SSH into your box with this user instead of root 
 1. Refer to [these instructions](https://www.digitalocean.com/community/questions/secure-ubuntu-server-for-non-root-user-using-only-ssh-keys?answer=22286) to set up an .ssh folder for your new user 
-1. Enter: 
-    ```nginx
+1. Enter the following, replacing "username" with your username: 
+    ```shell_session
     cd /home/username/
 1. Enter: 
-     ```nginx
+     ```shell_session
     mkdir .ssh
-1. Enter: 
-    ```nginx
+1. Enter the following, replacing "username" with your username: 
+    ```shell_session
     cp /root/.ssh/authorized_keys /home/username/.ssh/ 
-1. Enter: 
-    ```nginx
+1. Enter the following, replacing "username" with your username: 
+    ```shell_session
     chown username:username /home/username/.ssh
-1. Enter `chown **username**:username /home/**username**/.ssh/authorized_keys`
-1. Enter `chmod 700 /home/**username**/.ssh/ `
+1. Enter the following, replacing "username" with your username: 
+    ```shell_session
+    chown username:username /home/username/.ssh/authorized_keys
+1. Enter the following, replacing "username" with your username:     
+```shell_session
+chmod 700 /home/**username**/.ssh/ `
 1. Enter   `chmod 600 /home/**username**/.ssh/authorized_keys `
 1. Enter `exit` to logout. Now you’ll login with your new user, instead of as root.
 1. Enter   `ssh **username**@yourIP`
