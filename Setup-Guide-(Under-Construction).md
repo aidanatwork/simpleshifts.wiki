@@ -161,14 +161,15 @@ Your app should be ready to run now. To test this out, open another Terminal win
 1. Go to the block starting with "location /" within the file, and replace the contents of the block so it looks like the following:    
 ```nginx
 location / {   
-     proxy_pass https://localhost:8443;   
-     proxy_http_version 1.1;   
-     proxy_set_header Upgrade $http_upgrade;   
-     proxy_set_header Connection 'upgrade';   
-     proxy_set_header Host $host;   
-     proxy_cache_bypass $http_upgrade;   
+  proxy_pass https://localhost:8443;   
+  proxy_http_version 1.1;   
+  proxy_set_header Upgrade $http_upgrade;   
+  proxy_set_header Connection 'upgrade';   
+  proxy_set_header Host $host;   
+  proxy_cache_bypass $http_upgrade;   
 }
 ``` 
+
 1. To test for typos in the configuration you’ve added, enter `  sudo nginx -t `
 1. Now restart Nginx: `  sudo systemctl restart nginx `
 1. Test out your configuration by accessing your app via its domain in a browser. You should see the SimpleShifts calendar view appear.
