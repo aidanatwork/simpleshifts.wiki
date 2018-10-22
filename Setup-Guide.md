@@ -83,8 +83,8 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
     ```shell_session
     chown username:username /home/username/.ssh/authorized_keys
 1. Enter the following, replacing "username" with your username:     
-    ```shell_session
-    chmod 700 /home/**username**/.ssh/ 
+```shell_session
+chmod 700 /home/**username**/.ssh/ `
 1. Enter   `chmod 600 /home/**username**/.ssh/authorized_keys `
 1. Enter `exit` to logout. Now you’ll login with your new user, instead of as root.
 1. Enter   `ssh **username**@yourIP`
@@ -187,7 +187,8 @@ Your app should be ready to run now. To test this out, open another Terminal win
 1. Now restart Nginx: `  sudo systemctl restart nginx `
 1. Test out your configuration by accessing your app via its domain in a browser. You should see the SimpleShifts calendar view appear.
 # Part XIII: Prep Site for Users
-Now your SimpleShifts instance is up and running! You’ll just want to create at least one app user, so either you or someone on your team can start entering in physicians and shifts. In the URL location bar, enter: https://**yourdomain.com**/signup 
+Now your SimpleShifts instance is up and running! You’ll just want to create at least one app user, so either you or someone on your team can start entering in physicians and shifts. 
+1. In the URL location bar, enter: https://**yourdomain.com**/signup 
 1. Enter a username and password to create a new user. After doing so you’ll be logged in with that user right away, and get a success message from the system.
 Now your installation is complete, and you can start adding in employees and shifts to the system!
 
