@@ -83,15 +83,11 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
     ```shell_session
     chown username:username /home/username/.ssh/authorized_keys
 1. Enter the following, replacing "username" with your username:     
-    ```shell_session
-    chmod 700 /home/username/.ssh/ 
-1. Enter   the following, replacing "username" with your username: 
-    ```shell_session
-    chmod 600 /home/username/.ssh/authorized_keys 
+```shell_session
+chmod 700 /home/**username**/.ssh/ `
+1. Enter   `chmod 600 /home/**username**/.ssh/authorized_keys `
 1. Enter `exit` to logout. Now you’ll login with your new user, instead of as root.
-1. Enter   the following, replacing "username" with your username: 
-    ```shell_session
-    ssh username@yourIP
+1. Enter   `ssh **username**@yourIP`
 # Part V: Install Nginx
 Now we’re going to install nginx, a popular web server (you could also use another web server like Apache, but this guide assumes you are using nginx for your web server)
 1. Enter  `sudo apt-get update`
@@ -144,7 +140,7 @@ Now we’ll update the Nginx default config file.
 1. We also want to make sure the firewall on your server will permit HTTPS traffic. To do this, enter:   `sudo ufw allow 'Nginx Full' `  
 # Part IX: Get SSL Certificates
 Now we want to obtain SSL certificates using Certbot for your server. 
-1. Enter the following:   `sudo cerbot --nginx -d **yourdomain.com** -d www.**yourdomain.com**`
+1. Enter the following (substituting your domain for yourdomain.com):   `sudo cerbot --nginx -d yourdomain.com -d www.yourdomain.com`
 1. Enter an email address to get notices about certificate renewal, then press Enter
 1. To agree to the terms of service, Enter `A`
 1. You might be asked if you want to share your email address with the Electronic Frontier Foundation. Enter `Y` or `N`, either way you can proceed with your installation.
