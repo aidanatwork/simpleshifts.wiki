@@ -66,7 +66,6 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
     ```shell_session
     usermod -aG sudo username
 1. Now we need to copy over your public key to the directory for this new user, so you can SSH into your box with this user instead of root 
-1. Refer to [these instructions](https://www.digitalocean.com/community/questions/secure-ubuntu-server-for-non-root-user-using-only-ssh-keys?answer=22286) to set up an .ssh folder for your new user 
 1. Enter the following, replacing "username" with your username: 
     ```shell_session
     cd /home/username/
@@ -84,10 +83,10 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
     chown username:username /home/username/.ssh/authorized_keys
 1. Enter the following, replacing "username" with your username:     
 ```shell_session
-chmod 700 /home/username/.ssh/ `
-1. Enter   `chmod 600 /home/username/.ssh/authorized_keys `
+chmod 700 /home/**username**/.ssh/ `
+1. Enter   `chmod 600 /home/**username**/.ssh/authorized_keys `
 1. Enter `exit` to logout. Now you’ll login with your new user, instead of as root.
-1. Enter   `ssh username@yourIP`
+1. Enter   `ssh **username**@yourIP`
 # Part V: Install Nginx
 Now we’re going to install nginx, a popular web server (you could also use another web server like Apache, but this guide assumes you are using nginx for your web server)
 1. Enter  `sudo apt-get update`
@@ -140,7 +139,7 @@ Now we’ll update the Nginx default config file.
 1. We also want to make sure the firewall on your server will permit HTTPS traffic. To do this, enter:   `sudo ufw allow 'Nginx Full' `  
 # Part IX: Get SSL Certificates
 Now we want to obtain SSL certificates using Certbot for your server. 
-1. Enter the following (substituting your domain for yourdomain.com):   `sudo cerbot --nginx -d yourdomain.com -d www.yourdomain.com`
+1. Enter the following:   `sudo cerbot --nginx -d **yourdomain.com** -d www.**yourdomain.com**`
 1. Enter an email address to get notices about certificate renewal, then press Enter
 1. To agree to the terms of service, Enter `A`
 1. You might be asked if you want to share your email address with the Electronic Frontier Foundation. Enter `Y` or `N`, either way you can proceed with your installation.
@@ -149,7 +148,7 @@ Now we want to obtain SSL certificates using Certbot for your server.
 # Part X: Pull Code from Github
 Now we need to download the SimpleShifts code from Github to your server. 
 1. Enter `git clone https://github.com/aidanatwork/simpleshifts `
-1. Make the non-root user you are currently using the owner of the new folder for SimpleShifts you’ve just created, by entering (substituting your your username for "yourusername"): `  sudo chown -R yourusername:yourusername /home/yourusername/simpleshifts`
+1. Make the non-root user you are currently using the owner of the new folder for SimpleShifts you’ve just created, by entering `  sudo chown -R **yourusername**:**yourusername** /home/**yourusername**/simpleshifts`.
 1. Now you need to install all the node dependencies for SimpleShifts. Enter `npm install`.
 # Part XI: Configure SimpleShifts Instance
 We’re almost ready to run the app on your server, but first we have to configure the "instance.js" file on your machine. This file contains all the info for logging into your SendGrid account as well as your mLab database.
@@ -162,8 +161,7 @@ We’re almost ready to run the app on your server, but first we have to configu
 1. Now we need to enter some info related to the secure certificate you created earlier with Certbot. Save and close instance.js, or open another Terminal window and ssh into your server again from that window.
 1. Enter: `sudo cd /etc/letsencrypt/live ` (You might have to give your current user permissions to this folder. If you are getting permission errors, use the same command from step 22, but use the path `etc/letsencrypt/live` instead of the original path in that command.)
 1. Now let’s go back to your instance.js file on your server for SimpleShifts. Open it with your preferred editor.
-1. Under **options**, for **key** enter (substituting your domain for yourdomain.com): `/etc/letsencrypt/live/yourdomain.com/privkey.pem`
-1. For **cert** enter (substituting your domain for yourdomain.com): `/etc/letsencrypt/live/yourdomain.com/cert.pem`
+Under **options**, for **key** enter `/etc/letsencrypt/live/**yourdomain.com**/privkey.pem`, and for **cert** enter `/etc/letsencrypt/live/yourdomain.com/cert.pem`.
 1. Enter your secret key for running the HTTPS server for **secret**. This can be any string that you aren’t using elsewhere as a username or password. For **title**, enter the name of your practice as you want it to appear in the main header at the top of each page on your SimpleShifts site.
 1. Save and quit your editor
 # Part XII: Run and Setup PM2
