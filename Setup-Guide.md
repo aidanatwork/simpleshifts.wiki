@@ -1,4 +1,4 @@
-This page walks you through each step to set up a typical installation of SimpleShifts at your organization. Keep in mind that you might need to follow a slightly different process if your system architecture is different.
+This guide walks you through each step to set up a typical installation of SimpleShifts at your organization. Keep in mind that you might need to follow a slightly different process if your system architecture is different.
  
 # Part I: Set Up the Database 
 1. Create an mLab account for your mongoDB database
