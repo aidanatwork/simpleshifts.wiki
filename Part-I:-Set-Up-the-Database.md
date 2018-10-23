@@ -16,4 +16,4 @@
 1. Click **Add database user**
 1. Enter a database username and password for the new user. This login is for your instance of the application to use, not for a member of your organization. Save this info to enter into your application later.
 
-Next: Move on to Part II...
+[Next: Move on to Part II...](https://github.com/aidanatwork/simpleshifts/wiki/Part-II:-Set-Up-Email-Platform)
