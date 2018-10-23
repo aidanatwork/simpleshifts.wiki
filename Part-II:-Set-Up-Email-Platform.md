@@ -7,3 +7,5 @@ SendGrid is the email platform you’ll use for password reset emails for your S
 1. Change the Time Zone field to your time zone (Click **Edit**, then Click **Save**)
 1. Click **Settings** in the left navigation panel
 That’s all for now, we’ll come back to your SendGrid account later
+
+[Next: Move on to Part III...]()
