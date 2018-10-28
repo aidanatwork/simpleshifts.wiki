@@ -6,6 +6,6 @@ Now we’ll update the Nginx default config file.
 1. Save the file and quit your editor
 1. Check that you didn’t make any typos by entering:   `sudo nginx -t `
 1. Reload Nginx to load the new config. Enter:   `sudo systemctl reload nginx  `
-1. We also want to make sure the firewall on your server will permit HTTPS traffic. To do this, enter:   `sudo ufw allow 'Nginx Full' `  
+1. We also want to make sure the firewall on your server permits HTTPS traffic. To do this, enter:   `sudo ufw allow 'Nginx Full' `  
 
 [Move on to Part IX](https://github.com/aidanatwork/simpleshifts/wiki/Part-IX:-Get-SSL-Certificates)
