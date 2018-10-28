@@ -6,3 +6,5 @@ Now we’re going to set up Let’s Encrypt, so we can serve your instance of Si
 1. 1. Update the package by entering `  sudo apt-get update `
 1. 1. Install Certbot’s Nginx package by entering `  sudo apt-get install python-certbot-nginx `
 1. 1. You might get a prompt letting you know how much additional disk space will be used, and asking if you want to continue. If so, enter `Y`
+
+[Move on to Part VIII](https://github.com/aidanatwork/simpleshifts/wiki/Part-VIII:-Configure-Nginx)
