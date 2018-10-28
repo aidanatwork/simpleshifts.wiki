@@ -7,7 +7,7 @@
 1. Click on the DB you just created in the "Deployments" column
 1. Copy the connection URI that shows under "To connect using a driver via the standard MongoDB URI". When you enter this into your SimpleShifts configuration later, you only need the part after the "@" symbol
 1. Click **Add Collection**
-1. For collection name, enter "contentDB". You’ll be creating the following collections:
+1. For collection name, enter "contentDB". You’ll create the following collections:
     * contentDB
     * empDB
     * shiftDB
