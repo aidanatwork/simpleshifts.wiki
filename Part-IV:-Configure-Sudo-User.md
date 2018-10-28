@@ -36,5 +36,4 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
 1. Enter the following, replacing "username" with your username:  
     ```shell_session
     ssh username@yourIP
-
 [Next: Move on to Part V...](https://github.com/aidanatwork/simpleshifts/wiki/Part-V:-Install-Nginx)
