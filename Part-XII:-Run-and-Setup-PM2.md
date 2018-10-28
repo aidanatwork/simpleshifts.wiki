@@ -18,3 +18,5 @@ Your app should be ready to run now. To test this out, open another Terminal win
 1. To test for typos in the configuration you’ve added, enter `  sudo nginx -t `
 1. Now restart Nginx: `  sudo systemctl restart nginx `
 1. Test out your configuration by accessing your app via its domain in a browser. You should see the SimpleShifts calendar view appear.
+
+[Move on to Part XIII...](https://github.com/aidanatwork/simpleshifts/wiki/Part-XIII:-Prep-Site-for-Users)
