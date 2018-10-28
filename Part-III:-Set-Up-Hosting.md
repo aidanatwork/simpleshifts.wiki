@@ -11,7 +11,7 @@ Set up a DigitalOcean droplet for hosting your instance of SimpleShifts (you can
 1. Under **Select additional options**, you don’t need to pick any of these to get SimpleShifts up and running, but you might find **Monitoring** helpful. You can read more about this option on DigitalOcean’s website.
 1. Click on **New SSH Key**. It’s technically possible to create your droplet first and add SSH keys later, but it’s much more difficult. So you would be wise to get this out of the way now. You need to generate this SSH key on the same computer that you plan to manage the droplet from. The instructions here are for a Mac system; a different process is required to generate an SSH key on a Windows or Unix machine.
 1. Enter `cd ~/.ssh` to go to your SSH key directory
-1. Enter `cat id_rsa.pub` (**WARNING: **Do not copy your private key, the file named `id_rsa` without a file extension, this should never be shared)
+1. Enter `cat id_rsa.pub` (**WARNING:** Do not copy your private key, the file named `id_rsa` without a file extension, this should never be shared)
 1. Copy the Terminal output, making sure not to copy any prompt lines before and after
 1. Paste your public key into the **SSH key content** field in the New SSH Key modal panel on Digital Ocean
 1. Enter a name for the computer you  will be using for accessing your Digital Ocean hosting account, in the Name field
