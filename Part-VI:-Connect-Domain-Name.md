@@ -17,4 +17,4 @@ Next we’re going to connect a domain name to this IP. Although you don’t hav
 1. Enter `60` under TTL. After you finish setup you might want to increase this to 3600 or higher.
 1. Click **Create Record**
 
-[Next: Move on to Part VII...]()
+[Next: Move on to Part VII...](https://github.com/aidanatwork/simpleshifts/wiki/Part-VII:-Configure-Encryption-for-HTTPS)
