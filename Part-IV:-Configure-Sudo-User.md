@@ -33,7 +33,7 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
     ```shell_session
     chmod 600 /home/username/.ssh/authorized_keys 
 1. Enter `exit` to logout. Now you’ll login with your new user, instead of as root.
-1. Enter the following, replacing "username" with your username:  
+1. Enter the following, replacing "username" with your username and "yourIP" with the IP of your server:  
     ```shell_session
     ssh username@yourIP
 [Next: Move on to Part V...](https://github.com/aidanatwork/simpleshifts/wiki/Part-V:-Install-Nginx)
