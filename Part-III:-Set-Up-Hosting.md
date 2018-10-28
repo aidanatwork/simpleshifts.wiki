@@ -5,7 +5,7 @@ Set up a DigitalOcean droplet for hosting your instance of SimpleShifts (you can
 1. Click **Create Droplet**, from the Dashboard
 1. Click **One-click apps**
 1. Click **NodeJS 6.12.3** on 16.04
-1. Scroll down and then under **Standard Droplets**, select the 1GB plan. This should be sufficient unless you plan on hosting other applications alongside SimpleShifts. DigitalOcean indicates prices in two ways, "/mo" and also ".007/hr". "/mo" is actually the maximum that you would be paying per month. Once you take your site live, since your VM will be up constantly to keep SimpleShifts running, you should expect to pay the maximum every month.
+1. Scroll down and then under **Standard Droplets**, select the 1GB plan. This should be sufficient unless you plan on hosting other applications alongside SimpleShifts. DigitalOcean indicates prices in two ways, "/mo" and also ".007/hr". "/mo" is actually the maximum that you would be paying per month. Once you take your site live, since your VM is up constantly to keep SimpleShifts running, you should expect to pay the maximum every month.
 1. Skip the block storage option
 1. Click the datacenter region option closest to where your physician practice operates.
 1. Under **Select additional options**, you don’t need to pick any of these to get SimpleShifts up and running, but you might find **Monitoring** helpful. You can read more about this option on DigitalOcean’s website.
