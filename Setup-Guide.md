@@ -1,1 +1,15 @@
 This guide walks you through each step to set up a typical installation of SimpleShifts at your organization. Keep in mind that you might need to follow a slightly different process if your system architecture is different.
+
+* [Part I: Set Up the Database](https://github.com/aidanatwork/simpleshifts/wiki/Part-I:-Set-Up-the-Database)
+* [Part II: Set Up Email Platform](https://github.com/aidanatwork/simpleshifts/wiki/Part-II:-Set-Up-Email-Platform)
+* [Part III: Set Up Hosting](https://github.com/aidanatwork/simpleshifts/wiki/Part-III:-Set-Up-Hosting)
+* [Part IV: Configure Sudo User](https://github.com/aidanatwork/simpleshifts/wiki/Part-IV:-Configure-Sudo-User)
+* [Part V: Install Nginx](https://github.com/aidanatwork/simpleshifts/wiki/Part-V:-Install-Nginx)
+* [Part VI: Connect Domain Name](https://github.com/aidanatwork/simpleshifts/wiki/Part-VI:-Connect-Domain-Name)
+* [Part VII: Configure Encryption for HTTPS](https://github.com/aidanatwork/simpleshifts/wiki/Part-VII:-Configure-Encryption-for-HTTPS)
+* [Part VIII: Configure Nginx](https://github.com/aidanatwork/simpleshifts/wiki/Part-VIII:-Configure-Nginx)
+* [Part IX: Get SSL Certificates](https://github.com/aidanatwork/simpleshifts/wiki/Part-IX:-Get-SSL-Certificates)
+* [Part X: Pull Code from Github](https://github.com/aidanatwork/simpleshifts/wiki/Part-X:-Pull-Code-from-Github)
+* [Part XI: Configure SimpleShifts Instance](https://github.com/aidanatwork/simpleshifts/wiki/Part-XI:-Configure-SimpleShifts-Instance)
+* [Part XII: Run and Setup PM2](https://github.com/aidanatwork/simpleshifts/wiki/Part-XII:-Run-and-Setup-PM2)
+* [Part XIII: Prep Site for Users](https://github.com/aidanatwork/simpleshifts/wiki/Part-XIII:-Prep-Site-for-Users)
