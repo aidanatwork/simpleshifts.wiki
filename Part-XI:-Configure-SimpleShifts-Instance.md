@@ -11,3 +11,5 @@ We’re almost ready to run the app on your server, but first we have to configu
 Under **options**, for **key** enter `/etc/letsencrypt/live/**yourdomain.com**/privkey.pem`, and for **cert** enter `/etc/letsencrypt/live/yourdomain.com/cert.pem`.
 1. Enter your secret key for running the HTTPS server for **secret**. This can be any string that you aren’t using elsewhere as a username or password. For **title**, enter the name of your practice as you want it to appear in the main header at the top of each page on your SimpleShifts site.
 1. Save and quit your editor
+
+[Move on to Part XII...](https://github.com/aidanatwork/simpleshifts/wiki/Part-XII:-Run-and-Setup-PM2)
