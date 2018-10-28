@@ -14,10 +14,10 @@ Set up a DigitalOcean droplet for hosting your instance of SimpleShifts (you can
 1. Enter `cat id_rsa.pub` (**WARNING:** Do not copy your private key, the file named `id_rsa` without a file extension, this should never be shared)
 1. Copy the Terminal output, making sure not to copy any prompt lines before and after
 1. Paste your public key into the **SSH key content** field in the "New SSH Key" modal panel on Digital Ocean
-1. Enter a name for the computer you  will be using for accessing your Digital Ocean hosting account, in the Name field
+1. Enter a name for the computer you  will be using for accessing your Digital Ocean hosting account, in the **Name** field
 1. Leave the **How many Droplets?** option set at 1 Droplet
 1. Enter a memorable hostname for your Droplet, or just stick with the default
-1. You’ll see a progress bar like this one as DO sets up your droplet
+1. You’ll see a progress bar like this one as Digital Ocean sets up your droplet
 1. Once it’s complete, it will look like this (IP and droplet name obscured since this is a live instance
 1. Hover over the IP address for your new droplet, and you can copy it to your clipboard with a click
 
