@@ -10,4 +10,4 @@ Now we’re going to install nginx, a popular web server (you could also use ano
 1. As long as "Active: active (running)" is visible in the output message, you’re in good shape.
 You can also test that nginx is running by navigating to your IP address in a browser. You should see a page that says "Welcome to nginx!"
 
-[Next: Move on to Part VI...]()
+[Next: Move on to Part VI...](https://github.com/aidanatwork/simpleshifts/wiki/Part-VI:-Connect-Domain-Name)
