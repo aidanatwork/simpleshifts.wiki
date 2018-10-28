@@ -14,8 +14,8 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
 1. Enter the following, replacing "username" with your username: 
     ```shell_session
     cd /home/username/
-1. Enter: 
-     ```shell_session
+1. Enter:
+    ```shell_session
     mkdir .ssh
 1. Enter the following, replacing "username" with your username: 
     ```shell_session
