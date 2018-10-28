@@ -1,6 +1,6 @@
 
 1. Create an mLab account for your mongoDB database
-1. Go to your email to verify
+1. Go to your email to verify. A link in the verification email takes you to your mLab account.
 1. Click the **Create New** button for MongoDB deployments
 1. Select AWS for Cloud Provider (you can select another provider, but the documentation assumes AWS)
 1. For plan type choose Sandbox. We recommend creating both a free Sandbox plan to serve as a development DB and a paid plan to serve as your Production DB. The "Shared" paid plan should be sufficient for most small practices.
