@@ -1,80 +1,1 @@
 This guide walks you through each step to set up a typical installation of SimpleShifts at your organization. Keep in mind that you might need to follow a slightly different process if your system architecture is different.
- 
-
-
-
-
-# Part VII: Configure Encryption for HTTPS
-Now we’re going to set up Let’s Encrypt, so we can serve your instance of SimpleShifts using https.
-1. Open Terminal, and enter `ssh `, then the username you created earlier for your droplet, then `@`, and then your droplet’s IP
-1. Once you've logged in, begin by installing Certbot on your server:
-1. 1. Enter   `sudo add-apt-repository ppa:certbot/certbot `
-1. 1. Hit Enter to continue
-1. 1. Update the package by entering `  sudo apt-get update `
-1. 1. Install Certbot’s Nginx package by entering `  sudo apt-get install python-certbot-nginx `
-1. 1. You might get a prompt letting you know how much additional disk space will be used, and asking if you want to continue. If so, enter `Y`
-# Part VIII: Configure Nginx
-Now we’ll update the Nginx default config file. 
-1. Enter   `sudo vi /etc/nginx/sites-available/default  `
-(Or substitute vi with nano or your preferred text editor)
-1. In the `server {` block, go to the line that starts with `server_name _`
-1. Replace the `_` after `server_name` with your domain name and www alias. It should read:   `server_name yourdomain.com www.yourdomain.com  `
-1. Save the file and quit your editor
-1. Check that you didn’t make any typos by entering:   `sudo nginx -t `
-1. Reload Nginx to load the new config. Enter:   `sudo systemctl reload nginx  `
-1. We also want to make sure the firewall on your server will permit HTTPS traffic. To do this, enter:   `sudo ufw allow 'Nginx Full' `  
-# Part IX: Get SSL Certificates
-Now we want to obtain SSL certificates using Certbot for your server. 
-1. Enter the following (substituting your domain for yourdomain.com):   `sudo cerbot --nginx -d yourdomain.com -d www.yourdomain.com`
-1. Enter an email address to get notices about certificate renewal, then press Enter
-1. To agree to the terms of service, Enter `A`
-1. You might be asked if you want to share your email address with the Electronic Frontier Foundation. Enter `Y` or `N`, either way you can proceed with your installation.
-1. You’ll be asked whether you want HTTP traffic to redirect to HTTPS. I prefer accepting this option, so if users of your SimpleShifts instance forget to add "https://"  to the URL, they can still access your site. But enter `1` or `2` for whichever option you prefer.
-1. Certbot should configure your new certificate to auto-renew every 90 days, but to check that auto-renewal is correctly configured enter: `  sudo certbot renew --dry-run`   If you don’t see any errors you are in good shape.
-# Part X: Pull Code from Github
-Now we need to download the SimpleShifts code from Github to your server. 
-1. Enter `git clone https://github.com/aidanatwork/simpleshifts `
-1. Make the non-root user you are currently using the owner of the new folder for SimpleShifts you’ve just created, by entering `  sudo chown -R **yourusername**:**yourusername** /home/**yourusername**/simpleshifts`.
-1. Now you need to install all the node dependencies for SimpleShifts. Enter `npm install`.
-# Part XI: Configure SimpleShifts Instance
-We’re almost ready to run the app on your server, but first we have to configure the "instance.js" file on your machine. This file contains all the info for logging into your SendGrid account as well as your mLab database.
-1. Enter: `cd simpleshifts/config `
-1. Enter `cp instance.js.template instance.js  `
-1. Enter `  vi instance.js `
-1. Enter the database username, password and connection URI for the mLab database you created earlier. Note that for the connection URI, you only need to enter the part after the "@" symbol.
-1. Enter the domain name for your SimpleShifts instance. Don’t include the protocol. Example:   **yourdomain.com **
-1. Next we’ll add config details for your email service. This guide assumes a SendGrid email setup, as discussed earlier. In the fields under 'emailservice', enter 'SendGrid' for "service", and your SendGrid username and password for "user" and "pass". For "fromname", enter whatever name you want to use for your calendar application within your organization, such as 'MyPracticeName Calendar'
-1. Now we need to enter some info related to the secure certificate you created earlier with Certbot. Save and close instance.js, or open another Terminal window and ssh into your server again from that window.
-1. Enter: `sudo cd /etc/letsencrypt/live ` (You might have to give your current user permissions to this folder. If you are getting permission errors, use the same command from step 22, but use the path `etc/letsencrypt/live` instead of the original path in that command.)
-1. Now let’s go back to your instance.js file on your server for SimpleShifts. Open it with your preferred editor.
-Under **options**, for **key** enter `/etc/letsencrypt/live/**yourdomain.com**/privkey.pem`, and for **cert** enter `/etc/letsencrypt/live/yourdomain.com/cert.pem`.
-1. Enter your secret key for running the HTTPS server for **secret**. This can be any string that you aren’t using elsewhere as a username or password. For **title**, enter the name of your practice as you want it to appear in the main header at the top of each page on your SimpleShifts site.
-1. Save and quit your editor
-# Part XII: Run and Setup PM2
-Your app should be ready to run now. To test this out, open another Terminal window and ssh into your Digital Ocean box from it. Then go to the top directory of your SimpleShifts site and enter:  `curl https://localhost:8443`.  If all is well you should get the HTML code of the index page of SimpleShifts output in the terminal. Your app is now successfully running, but we still have some work to do. We need to set up an application, called PM2, on your server that will keep SimpleShifts running continuously, even when you’re not logged into the server.
-1. To install PM2 globally, enter   `sudo npm install -g pm2 `
-1. Now let’s start up SimpleShifts using PM2. Enter `sudo pm2 start server.js --name simpleshifts  `. This adds your SimpleShifts app to PM2’s managed processes. We still need to take some additional action though to ensure that the app gets restarted by PM2 when the server boots or reboots.
-1. Enter   `sudo pm2 startup systemd` 
-1. We're going to edit your Nginx configuration to set up a reverse proxy server, so external requests to your server can bring up your app, instead of just local requests. Enter `sudo vi /etc/nginx/sites-available/default `.
-1. Go to the block starting with "location /" within the file, and replace the contents of the block so it looks like the following:    
-
-    ```nginx
-      location / {   
-        proxy_pass https://localhost:8443;   
-        proxy_http_version 1.1;   
-        proxy_set_header Upgrade $http_upgrade;   
-        proxy_set_header Connection 'upgrade';   
-        proxy_set_header Host $host;   
-        proxy_cache_bypass $http_upgrade;   
-      } 
-
-1. To test for typos in the configuration you’ve added, enter `  sudo nginx -t `
-1. Now restart Nginx: `  sudo systemctl restart nginx `
-1. Test out your configuration by accessing your app via its domain in a browser. You should see the SimpleShifts calendar view appear.
-# Part XIII: Prep Site for Users
-Now your SimpleShifts instance is up and running! You’ll just want to create at least one app user, so either you or someone on your team can start entering in physicians and shifts. In the URL location bar, enter: https://**yourdomain.com**/signup 
-1. Enter a username and password to create a new user. After doing so you’ll be logged in with that user right away, and get a success message from the system.
-Now your installation is complete, and you can start adding in employees and shifts to the system!
-
-
-
