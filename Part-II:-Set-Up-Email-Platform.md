@@ -9,4 +9,4 @@ SendGrid is the email platform you’ll use for password reset emails for your S
 
 That’s all for now, we’ll come back to your SendGrid account later.
 
-[Next: Move on to Part III...]()
+[Next: Move on to Part III...](https://github.com/aidanatwork/simpleshifts/wiki/Part-III:-Set-Up-Hosting)
