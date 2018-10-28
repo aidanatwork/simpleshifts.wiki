@@ -3,7 +3,7 @@ Switch back to Terminal. Now that we’ve created our droplet, we’ll want to c
 1. You’ll see a message "The authenticity of host 'your IP' can’t be established" followed by the ECDSA key fingerprint and "Are you sure you want to continue connecting (yes/no)?". This isn’t anything to worry about since it’s your first time logging in, so type `yes` and then enter. You’ll see a message "Warning: Permanently added 'your IP' (ECDSA) to the list of known hosts."
 1. You might then see "Authentication failed." This is ok, just try the ssh command with root again
 1. If you established a passphrase for your SSH Key, you’ll see a prompt requesting it now. Enter your passphrase.
-1. Decide on a username for the sudo user you’re going to create, then enter `adduser` a space and then your new username. You'll see the message "Enter new UNIX password".
+1. Decide on a username for the sudo user you’re going to create, then enter `adduser`, a space, and then your new username. You'll see the message "Enter new UNIX password".
 1. Enter a strong password for your new user.
 1. The system will then ask for further information about the user. You can enter this info if you want, but it isn't necessary. Hit enter after each info request. Then it will ask "Is the information correct? [Y/n]
 1. Enter `Y`
