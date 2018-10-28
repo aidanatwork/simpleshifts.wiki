@@ -33,3 +33,5 @@ chmod 700 /home/**username**/.ssh/ `
 1. Enter   `chmod 600 /home/**username**/.ssh/authorized_keys `
 1. Enter `exit` to logout. Now you’ll login with your new user, instead of as root.
 1. Enter   `ssh **username**@yourIP`
+
+[Next: Move on to Part V...](https://github.com/aidanatwork/simpleshifts/wiki/Part-V:-Install-Nginx)
