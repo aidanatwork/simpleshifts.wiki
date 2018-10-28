@@ -9,3 +9,5 @@ Now we’re going to install nginx, a popular web server (you could also use ano
 1. Now that you’ve installed nginx it should have automatically started and be running. You can test this by entering: `systemctl status nginx  1`. [Aidan note to self, check if period should be removed]
 1. As long as "Active: active (running)" is visible in the output message, you’re in good shape.
 You can also test that nginx is running by navigating to your IP address in a browser. You should see a page that says "Welcome to nginx!"
+
+[Next: Move on to Part VI...]()
