@@ -17,7 +17,7 @@ Set up a DigitalOcean droplet for hosting your instance of SimpleShifts (you can
 1. Enter a name for the computer you  will be using for accessing your Digital Ocean hosting account, in the **Name** field
 1. Leave the **How many Droplets?** option set at 1 Droplet
 1. Enter a memorable hostname for your Droplet, or just stick with the default
-1. You’ll see a progress bar like this one as Digital Ocean sets up your droplet
+1. You’ll see a progress bar as Digital Ocean sets up your droplet
 1. Once it's complete, hover over the IP address for your new droplet, and you can copy it to your clipboard with a click
 
 [Next: Move on to Part IV...](https://github.com/aidanatwork/simpleshifts/wiki/Part-IV:-Configure-Sudo-User)
